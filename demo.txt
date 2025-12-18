@@ -1,0 +1,5 @@
+1. blog page 
+2. contact form 
+3. email
+4. api
+5. two models remain  - > category , job list and review

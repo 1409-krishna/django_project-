@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Job Listings</h2>
+
+    <!-- JOBS WILL LOAD HERE -->
+    <div id="job-list" class="row"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    fetch("/tools/api/jobs/")
+        .then(response => response.json())
+        .then(data => {
+            let jobContainer = document.getElementById("job-list");
+            jobContainer.innerHTML = "";
+
+            if (data.length === 0) {
+                jobContainer.innerHTML = "<p>No jobs found</p>";
+                return;
+            }
+
+            data.slice(0, 12).forEach(job => {
+                let jobHTML = `
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>${job.title}</h5>
+                                <p><strong>Company:</strong> ${job.company_name}</p>
+                                <p><strong>Location:</strong> ${job.location}</p>
+                                <a href="/tools/job/${job.slug}/" class="btn btn-primary btn-sm">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                jobContainer.insertAdjacentHTML("beforeend", jobHTML);
+            });
+        })
+        .catch(error => {
+            console.error(error);
+            document.getElementById("job-list").innerHTML =
+                "<p>Error loading jobs</p>";
+        });
+});
+</script>
+
+{% endblock %}
